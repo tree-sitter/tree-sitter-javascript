@@ -28,6 +28,24 @@ let d = 0;
       (number))))
 
 ============================================
+Nullish assignment
+============================================
+
+let x;
+x ??= 12;
+
+---
+
+(program
+  (lexical_declaration
+    (variable_declarator
+      (identifier)))
+  (expression_statement
+    (augmented_assignment_expression
+      (identifier)
+      (number))))
+
+============================================
 'undefined' is a variable
 ============================================
 
