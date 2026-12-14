@@ -28,7 +28,7 @@ let d = 0;
       (number))))
 
 ============================================
-Nullish assignment
+Nullish coalescing assignment
 ============================================
 
 let x;
