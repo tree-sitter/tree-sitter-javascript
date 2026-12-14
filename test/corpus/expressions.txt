@@ -1349,6 +1349,8 @@ async (a) => { return foo; };
 
 async function* foo() { yield 1; }
 
+async function* bar() { yield* foo(); }
+
 ---
 
 (program
@@ -1382,7 +1384,16 @@ async function* foo() { yield 1; }
     (statement_block
       (expression_statement
         (yield_expression
-          (number))))))
+          (number)))))
+  (generator_function_declaration
+    (identifier)
+    (formal_parameters)
+    (statement_block
+      (expression_statement
+        (yield_expression
+          (call_expression
+            (identifier)
+            (arguments)))))))
 
 ============================================
 Math operators
