@@ -169,9 +169,11 @@ module.exports = grammar({
       seq(
         'export',
         choice(
-          seq('*', $._from_clause),
-          seq($.namespace_export, $._from_clause),
-          seq($.export_clause, $._from_clause),
+          seq(
+            choice('*', $.namespace_export, $.export_clause),
+            $._from_clause,
+            optional($.import_attribute),
+          ),
           $.export_clause,
         ),
         $._semicolon,
@@ -284,7 +286,25 @@ module.exports = grammar({
       ),
     ),
 
-    import_attribute: $ => seq('with', $.object),
+    import_attribute: $ => seq('with', alias($._import_attributes, $.object)),
+
+    _import_attributes: $ => seq(
+      '{',
+      optional(seq(
+        commaSep1(alias($._import_attribute, $.pair)),
+        optional(','),
+      )),
+      '}',
+    ),
+
+    _import_attribute: $ => seq(
+      field('key', choice(
+        reserved('properties', alias($.identifier, $.property_identifier)),
+        $.string,
+      )),
+      ':',
+      field('value', $.string),
+    ),
 
     //
     // Statements
