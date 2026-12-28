@@ -1462,3 +1462,81 @@ let x = { a: //  3
           (property_identifier)
           (comment)
           (number))))))
+
+============================================
+Re-exports with import attributes
+============================================
+
+export { default as data } from "./data.json" with { type: "json" };
+export * from "./data.json" with {};
+export * as data from "./data.json" with { "type": "json", default: "x", };
+
+---
+
+(program
+  (export_statement
+    (export_clause
+      (export_specifier
+        (identifier)))
+    (string
+      (string_fragment))
+    (import_attribute
+      (object
+        (pair
+          (property_identifier)
+          (string
+            (string_fragment))))))
+  (export_statement
+    (string
+      (string_fragment))
+    (import_attribute
+      (object)))
+  (export_statement
+    (namespace_export
+      (identifier))
+    (string
+      (string_fragment))
+    (import_attribute
+      (object
+        (pair
+          (string
+            (string_fragment))
+          (string
+            (string_fragment)))
+        (pair
+          (property_identifier)
+          (string
+            (string_fragment)))))))
+
+============================================
+Computed import attribute key
+:error
+============================================
+
+import data from "./data.json" with { [type]: "json" };
+
+---
+
+(program)
+
+============================================
+Non-string import attribute value
+:error
+============================================
+
+export * from "./data.json" with { type: format };
+
+---
+
+(program)
+
+============================================
+Local export with import attributes
+:error
+============================================
+
+export { data } with { type: "json" };
+
+---
+
+(program)
