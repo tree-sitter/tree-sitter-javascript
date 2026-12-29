@@ -2344,3 +2344,34 @@ i = <Foo:Bar bar={}>{...children}</Foo:Bar>
           name: (jsx_namespace_name
             (identifier)
             (identifier)))))))
+
+============================================
+Reserved words in JSX attributes
+============================================
+
+const label = <label for="x" class="y" in if typeof>hi</label>;
+const input = <input for="x" class="y" />;
+
+---
+
+(program
+  (lexical_declaration
+    (variable_declarator
+      (identifier)
+      (jsx_element
+        (jsx_opening_element
+          (identifier)
+          (jsx_attribute (property_identifier) (string (string_fragment)))
+          (jsx_attribute (property_identifier) (string (string_fragment)))
+          (jsx_attribute (property_identifier))
+          (jsx_attribute (property_identifier))
+          (jsx_attribute (property_identifier)))
+        (jsx_text)
+        (jsx_closing_element (identifier)))))
+  (lexical_declaration
+    (variable_declarator
+      (identifier)
+      (jsx_self_closing_element
+        (identifier)
+        (jsx_attribute (property_identifier) (string (string_fragment)))
+        (jsx_attribute (property_identifier) (string (string_fragment)))))))
