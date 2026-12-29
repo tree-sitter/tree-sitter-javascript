@@ -337,8 +337,18 @@ module.exports = grammar({
         'using',
         seq('await', 'using'),
       )),
-      commaSep1($.variable_declarator),
+      commaSep1(alias($._using_declarator, $.variable_declarator)),
       $._semicolon,
+    ),
+
+    // A `using` declaration binds names, never patterns, so `using [a] = b`
+    // is an assignment to `using[a]`.
+    _using_declarator: $ => seq(
+      field('name', choice(
+        $.identifier,
+        alias('of', $.identifier),
+      )),
+      optional($._initializer),
     ),
 
     variable_declarator: $ => seq(
@@ -1295,6 +1305,8 @@ module.exports = grammar({
       'static',
       'export',
       'let',
+      // A keyword only before a declaration's name: `using(x)` is a call.
+      'using',
     ),
 
     _semicolon: $ => choice($._automatic_semicolon, ';'),
