@@ -1462,3 +1462,38 @@ let x = { a: //  3
           (property_identifier)
           (comment)
           (number))))))
+
+============================================
+Using as a plain name
+============================================
+
+using(x);
+g(using);
+using[a] = b;
+using x = f();
+
+---
+
+(program
+  (expression_statement
+    (call_expression
+      (identifier)
+      (arguments
+        (identifier))))
+  (expression_statement
+    (call_expression
+      (identifier)
+      (arguments
+        (identifier))))
+  (expression_statement
+    (assignment_expression
+      (subscript_expression
+        (identifier)
+        (identifier))
+      (identifier)))
+  (using_declaration
+    (variable_declarator
+      (identifier)
+      (call_expression
+        (identifier)
+        (arguments)))))
