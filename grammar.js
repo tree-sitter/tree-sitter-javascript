@@ -733,7 +733,13 @@ module.exports = grammar({
 
     _jsx_attribute: $ => choice($.jsx_attribute, $.jsx_expression),
 
-    _jsx_attribute_name: $ => choice(alias($._jsx_identifier, $.property_identifier), $.jsx_namespace_name),
+    _jsx_attribute_name: $ => choice(
+      alias(choice(
+        $.jsx_identifier,
+        reserved('properties', $.identifier),
+      ), $.property_identifier),
+      $.jsx_namespace_name,
+    ),
 
     jsx_attribute: $ => seq(
       $._jsx_attribute_name,
